@@ -1,17 +1,35 @@
 {
-  "name": "movie-recomender",
+  "name": "movie-tracker",
   "version": "1.0.0",
-  "description": "🎬 Movie Recommendation System\r Overview\r Welcome to the Movie Recommendation System! This project utilizes a diverse set of modern technologies to provide personalized movie recommendations. The stack includes robust backend services, a responsive frontend, and an intelligent machine learning model.",
-  "main": "index.js",
-  "scripts": {
-    "start-backend": "cd Backend && nodemon server.js",
-    "start-frontend": "cd frontend && npm start",
-    "start-python": "cd Movie_Python && python manage.py runserver",
-    "dev": "concurrently \"npm run start-backend\" \"npm run start-frontend\" \"npm run start-python\""
-  },
+  "private": true,
+  "description": "Discover movies, keep a personal film journal and choose what to watch with friends",
   "author": "Dipanjan Pathak",
   "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "node --watch Backend/Server.js --dev",
+    "start": "node Backend/Server.js",
+    "build": "vite build frontend",
+    "test": "node --test",
+    "check": "npm test && npm run build:vercel && node -e \"import('./api/index.js')\"",
+    "build:vercel": "node Backend/build-catalog.js && npm run build",
+    "smoke": "node scripts/smoke.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0",
+    "lucide-react": "^1.94.0",
+    "mongodb": "^7.10.1",
+    "mongodb-memory-server-core": "^12.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
+  },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "vite": "^8.4.4"
   }
 }
