@@ -2,7 +2,7 @@
   "name": "movie-tracker",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal movie watchlist and viewing history with a local film catalog",
+  "description": "Discover movies, keep a personal film journal and choose what to watch with friends",
   "author": "Dipanjan Pathak",
   "license": "ISC",
   "type": "module",
@@ -14,7 +14,9 @@
     "start": "node Backend/Server.js",
     "build": "vite build frontend",
     "test": "node --test",
-    "check": "npm test && npm run build"
+    "check": "npm test && npm run build:vercel && node -e \"import('./api/index.js')\"",
+    "build:vercel": "node Backend/build-catalog.js && npm run build",
+    "smoke": "node scripts/smoke.js"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
