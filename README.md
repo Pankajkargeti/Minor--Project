@@ -1,6 +1,6 @@
 # Movie Tracker
 
-[Open the live site](https://movie-tracker-demo.vercel.app) · [Try Movie Night](https://movie-tracker-demo.vercel.app/?night) · [Read the short handover](HANDOVER.md)
+[Open the live site](https://movie-tracker-demo.vercel.app) · [Try Movie Night](https://movie-tracker-demo.vercel.app/?night) · [Read the short handover](HANDOVER.md) · [One-page PDF](output/pdf/Movie-Tracker-Handover.pdf)
 
 Movie Tracker helps you find a film, remember what you watched and choose something with friends. Start as a guest, save a title to your watchlist, or mark it watched and give it a half-star rating. Create an account to sync your library across devices, publish reviews and join groups.
 
