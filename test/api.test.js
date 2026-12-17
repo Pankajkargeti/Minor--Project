@@ -44,3 +44,34 @@ test('the optional recommender preserves model ranking and skips unknown IDs', a
     [285, 27205],
   )
 })
+
+test('search, trending and spotlight use the same IDs as existing library entries', async (t) => {
+  const interstellar = { imdbId: 'tt0816692', title: 'Interstellar', genres: [] }
+  const live = {
+    search: async (q) => q === 'Interstellar' ? [interstellar] : [],
+    trending: async () => [interstellar],
+    details: async () => ({ ...interstellar, overview: 'Live synopsis' }),
+  }
+  const url = await listen(t, express().use('/api', createApi(movies, null, live)))
+  for (const path of ['search?q=Interstellar', 'trending', 'picks']) {
+    const result = await (await fetch(url + '/api/' + path)).json()
+    assert.equal(result.find((m) => m.imdbId === 'tt0816692').id, 157336)
+  }
+  const film = await (await fetch(url + '/api/films/157336')).json()
+  assert.equal(film.overview, 'Live synopsis')
+  assert.equal(film.id, 157336)
+  assert.equal((await fetch(url + '/api/search?q=')).status, 400)
+  assert.equal((await fetch(url + '/api/films/not-an-id')).status, 404)
+})
+
+test('the catalog and spotlight still have details if the live service fails', async (t) => {
+  const offline = async () => { throw new Error('offline') }
+  const api = createApi(movies, null, { details: offline, trending: offline })
+  const url = await listen(t, express().use('/api', api))
+  for (const id of ['19995', 'tt15239678']) {
+    const result = await (await fetch(url + '/api/films/' + id)).json()
+    assert.ok(result.overview && result.year && result.title)
+  }
+  assert.equal((await fetch(url + '/api/trending')).status, 502)
+  assert.equal((await fetch(url + '/api/films/tt99999999')).status, 502)
+})

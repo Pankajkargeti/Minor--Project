@@ -1,0 +1,526 @@
+[
+  {
+    "imdbId": "tt0816692",
+    "title": "Interstellar",
+    "year": "2014",
+    "genres": [
+      "Adventure",
+      "Science Fiction"
+    ],
+    "runtime": 169,
+    "rating": 8.7,
+    "overview": "In a dystopian future where Earth has become near-uninhabitable, a team of astronauts embark on a mission to find a new home for humanity.",
+    "director": [
+      "Christopher Nolan"
+    ],
+    "cast": [
+      "Matthew McConaughey",
+      "Anne Hathaway",
+      "Jessica Chastain"
+    ],
+    "trailer": "LY19rHKAaAg"
+  },
+  {
+    "imdbId": "tt15398776",
+    "title": "Oppenheimer",
+    "year": "2023",
+    "genres": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "runtime": 181,
+    "rating": 8.2,
+    "overview": "A dramatization of the life story of J. Robert Oppenheimer, the physicist who had a large hand in the development of the atomic bombs that brought an end to World War II.",
+    "director": [
+      "Christopher Nolan"
+    ],
+    "cast": [
+      "Cillian Murphy",
+      "Emily Blunt",
+      "Matt Damon"
+    ],
+    "trailer": "qiuSBWVdgLI"
+  },
+  {
+    "imdbId": "tt9362722",
+    "title": "Spider-Man: Across the Spider-Verse",
+    "year": "2023",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": 140,
+    "rating": 8.5,
+    "overview": "Traveling across the multiverse, Miles Morales meets a new team of Spider-People, made up of heroes from different dimensions. But when the heroes clash over how to deal with a new threat, Miles finds himself at a crossroads.",
+    "director": [
+      "Joaquim Dos Santos",
+      "Kemp Powers",
+      "Justin K. Thompson"
+    ],
+    "cast": [
+      "Shameik Moore",
+      "Hailee Steinfeld",
+      "Brian Tyree Henry"
+    ],
+    "trailer": "yFrxzaBLDQM"
+  },
+  {
+    "imdbId": "tt1877830",
+    "title": "The Batman",
+    "year": "2022",
+    "genres": [
+      "Action",
+      "Crime",
+      "Mystery"
+    ],
+    "runtime": 177,
+    "rating": 7.8,
+    "overview": "When a sadistic serial killer begins murdering key political figures in Gotham, the Batman is forced to investigate the city's hidden corruption and question his family's involvement.",
+    "director": [
+      "Matt Reeves"
+    ],
+    "cast": [
+      "Robert Pattinson",
+      "Zoë Kravitz",
+      "Jeffrey Wright"
+    ],
+    "trailer": "vc7_mH2PWHs"
+  },
+  {
+    "imdbId": "tt6751668",
+    "title": "Parasite",
+    "year": "2019",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "runtime": 133,
+    "rating": 8.5,
+    "overview": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+    "director": [
+      "Bong Joon Ho"
+    ],
+    "cast": [
+      "Song Kang-ho",
+      "Lee Sun-kyun",
+      "Cho Yeo-jeong"
+    ],
+    "trailer": "bM9QabAojCg"
+  },
+  {
+    "imdbId": "tt1856101",
+    "title": "Blade Runner 2049",
+    "year": "2017",
+    "genres": [
+      "Action",
+      "Drama",
+      "Mystery"
+    ],
+    "runtime": 164,
+    "rating": 8,
+    "overview": "Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.",
+    "director": [
+      "Denis Villeneuve"
+    ],
+    "cast": [
+      "Harrison Ford",
+      "Ryan Gosling",
+      "Ana de Armas"
+    ],
+    "trailer": "geFtxCSz8xI"
+  },
+  {
+    "imdbId": "tt3783958",
+    "title": "La La Land",
+    "year": "2016",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Music"
+    ],
+    "runtime": 129,
+    "rating": 8,
+    "overview": "When Sebastian, a pianist, and Mia, an actress, follow their passion and achieve success in their respective fields, they find themselves torn between their love for each other and their careers.",
+    "director": [
+      "Damien Chazelle"
+    ],
+    "cast": [
+      "Ryan Gosling",
+      "Emma Stone",
+      "Rosemarie DeWitt"
+    ],
+    "trailer": "Zfy4rGzZDes"
+  },
+  {
+    "imdbId": "tt1392190",
+    "title": "Mad Max: Fury Road",
+    "year": "2015",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "runtime": 121,
+    "rating": 8.1,
+    "overview": "In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners, a psychotic worshipper and a drifter named Max.",
+    "director": [
+      "George Miller"
+    ],
+    "cast": [
+      "Tom Hardy",
+      "Charlize Theron",
+      "Nicholas Hoult"
+    ],
+    "trailer": "MonFNCgK4WE"
+  },
+  {
+    "imdbId": "tt1375666",
+    "title": "Inception",
+    "year": "2010",
+    "genres": [
+      "Adventure",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "runtime": 148,
+    "rating": 8.8,
+    "overview": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO, but his tragic past may doom the project and his team to disaster.",
+    "director": [
+      "Christopher Nolan"
+    ],
+    "cast": [
+      "Leonardo DiCaprio",
+      "Joseph Gordon-Levitt",
+      "Elliot Page"
+    ],
+    "trailer": "cdx31ak4KbQ"
+  },
+  {
+    "imdbId": "tt6710474",
+    "title": "Everything Everywhere All at Once",
+    "year": "2022",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "runtime": 140,
+    "rating": 7.7,
+    "overview": "A middle-aged Chinese immigrant is swept up into an insane adventure in which she alone can save existence by exploring other universes and connecting with the lives she could have led.",
+    "director": [
+      "Daniel Kwan",
+      "Daniel Scheinert"
+    ],
+    "cast": [
+      "Michelle Yeoh",
+      "Stephanie Hsu",
+      "Jamie Lee Curtis"
+    ],
+    "trailer": "wxN1T1uxQ2g"
+  },
+  {
+    "imdbId": "tt1517268",
+    "title": "Barbie",
+    "year": "2023",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "runtime": 114,
+    "rating": 6.8,
+    "overview": "Barbie and Ken are having the time of their lives in the seemingly perfect world of Barbie Land. However, when they get a chance to go to the outside world, they soon discover the joys and perils of living among regular humans.",
+    "director": [
+      "Greta Gerwig"
+    ],
+    "cast": [
+      "Margot Robbie",
+      "Ryan Gosling",
+      "Issa Rae"
+    ],
+    "trailer": "Y1IgAEejvqM"
+  },
+  {
+    "imdbId": "tt6263850",
+    "title": "Deadpool & Wolverine",
+    "year": "2024",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "runtime": 128,
+    "rating": 7.5,
+    "overview": "Deadpool is offered a place in the Marvel Cinematic Universe by the Time Variance Authority, but instead recruits a variant of Wolverine to save his universe from extinction.",
+    "director": [
+      "Shawn Levy"
+    ],
+    "cast": [
+      "Ryan Reynolds",
+      "Hugh Jackman",
+      "Emma Corrin"
+    ],
+    "trailer": "Idh8n5XuYIA"
+  },
+  {
+    "imdbId": "tt12037194",
+    "title": "Furiosa: A Mad Max Saga",
+    "year": "2024",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "runtime": 149,
+    "rating": 7.4,
+    "overview": "After being snatched from the Green Place of Many Mothers, while the tyrants Dementus and Immortan Joe fight for power and control, the young Furiosa must survive many trials as she puts together the means to find her way home.",
+    "director": [
+      "George Miller"
+    ],
+    "cast": [
+      "Anya Taylor-Joy",
+      "Chris Hemsworth",
+      "Tom Burke"
+    ],
+    "trailer": "LYV3001u574"
+  },
+  {
+    "imdbId": "tt0468569",
+    "title": "The Dark Knight",
+    "year": "2008",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "runtime": 152,
+    "rating": 9.1,
+    "overview": "When a menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman, James Gordon and Harvey Dent must work together to put an end to the madness.",
+    "director": [
+      "Christopher Nolan"
+    ],
+    "cast": [
+      "Christian Bale",
+      "Heath Ledger",
+      "Aaron Eckhart"
+    ],
+    "trailer": "_PZpmTj1Q8Q"
+  },
+  {
+    "imdbId": "tt1745960",
+    "title": "Top Gun: Maverick",
+    "year": "2022",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "runtime": 131,
+    "rating": 8.2,
+    "overview": "The story involves Maverick confronting his past while training a group of younger Top Gun graduates, including the son of his deceased best friend, for a dangerous mission.",
+    "director": [
+      "Joseph Kosinski"
+    ],
+    "cast": [
+      "Tom Cruise",
+      "Jennifer Connelly",
+      "Miles Teller"
+    ],
+    "trailer": "Klc__shdj88"
+  },
+  {
+    "imdbId": "tt7286456",
+    "title": "Joker",
+    "year": "2019",
+    "genres": [
+      "Drama"
+    ],
+    "runtime": 122,
+    "rating": 8.3,
+    "overview": "Arthur Fleck, a party clown and a failed stand-up comedian, leads an impoverished life with his ailing mother. However, when society shuns him and brands him as a freak, he decides to embrace the life of chaos in Gotham City.",
+    "director": [
+      "Todd Phillips"
+    ],
+    "cast": [
+      "Joaquin Phoenix",
+      "Robert De Niro",
+      "Zazie Beetz"
+    ],
+    "trailer": "-RFFRxcoKfA"
+  },
+  {
+    "imdbId": "tt1630029",
+    "title": "Avatar: The Way of Water",
+    "year": "2022",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "runtime": 192,
+    "rating": 7.5,
+    "overview": "Jake Sully lives with his newfound family formed on the extrasolar moon Pandora. Once a familiar threat returns to finish what was previously started, Jake must work with Neytiri and the army of the Na'vi race to protect their home.",
+    "director": [
+      "James Cameron"
+    ],
+    "cast": [
+      "Sam Worthington",
+      "Zoe Saldaña",
+      "Sigourney Weaver"
+    ],
+    "trailer": "o5F8MOz_IDw"
+  },
+  {
+    "imdbId": "tt2948372",
+    "title": "Soul",
+    "year": "2020",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "runtime": 101,
+    "rating": 8,
+    "overview": "Joe is a middle-school band teacher whose life hasn't quite gone the way he expected. His true passion is jazz. But when he travels to another realm to help someone find their passion, he soon discovers what it means to have soul.",
+    "director": [
+      "Pete Docter",
+      "Kemp Powers"
+    ],
+    "cast": [
+      "Jamie Foxx",
+      "Tina Fey",
+      "Graham Norton"
+    ],
+    "trailer": "Gs--6c7Hn_A"
+  },
+  {
+    "imdbId": "tt1160419",
+    "title": "Dune",
+    "year": "2021",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "runtime": 155,
+    "rating": 8,
+    "overview": "Paul Atreides arrives on Arrakis after his father accepts the stewardship of the dangerous planet. However, chaos ensues after a betrayal as forces clash to control melange, a precious resource.",
+    "director": [
+      "Denis Villeneuve"
+    ],
+    "cast": [
+      "Timothée Chalamet",
+      "Rebecca Ferguson",
+      "Zendaya"
+    ],
+    "trailer": "w0HgHet0sxg"
+  },
+  {
+    "imdbId": "tt0137523",
+    "title": "Fight Club",
+    "year": "1999",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "runtime": 139,
+    "rating": 8.8,
+    "overview": "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.",
+    "director": [
+      "David Fincher"
+    ],
+    "cast": [
+      "Brad Pitt",
+      "Edward Norton",
+      "Meat Loaf"
+    ],
+    "trailer": "dfeUzm6KF4g"
+  },
+  {
+    "imdbId": "tt1130884",
+    "title": "Shutter Island",
+    "year": "2010",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": 138,
+    "rating": 8.2,
+    "overview": "Two US marshals are sent to a mental institution on an inhospitable island in order to investigate the disappearance of a patient.",
+    "director": [
+      "Martin Scorsese"
+    ],
+    "cast": [
+      "Leonardo DiCaprio",
+      "Emily Mortimer",
+      "Mark Ruffalo"
+    ],
+    "trailer": "qdPw9x9h5CY"
+  },
+  {
+    "imdbId": "tt0110912",
+    "title": "Pulp Fiction",
+    "year": "1994",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "runtime": 154,
+    "rating": 8.8,
+    "overview": "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+    "director": [
+      "Quentin Tarantino"
+    ],
+    "cast": [
+      "John Travolta",
+      "Uma Thurman",
+      "Samuel L. Jackson"
+    ],
+    "trailer": "tGpTpVyI_OQ"
+  },
+  {
+    "imdbId": "tt0409459",
+    "title": "Watchmen",
+    "year": "2009",
+    "genres": [
+      "Action",
+      "Drama",
+      "Mystery"
+    ],
+    "runtime": 163,
+    "rating": 7.6,
+    "overview": "In a version of 1985 where superheroes exist, the murder of a colleague sends active vigilante Rorschach on the trail of a conspiracy that will change the course of history.",
+    "director": [
+      "Zack Snyder"
+    ],
+    "cast": [
+      "Jackie Earle Haley",
+      "Patrick Wilson",
+      "Carla Gugino"
+    ],
+    "trailer": "89xoXmHgG00"
+  },
+  {
+    "imdbId": "tt15239678",
+    "title": "Dune: Part Two",
+    "year": "2024",
+    "genres": [
+      "Science Fiction",
+      "Adventure",
+      "Action"
+    ],
+    "runtime": 167,
+    "rating": 8.4,
+    "overview": "Paul Atreides unites with Chani and the Fremen to seek revenge against the conspirators who destroyed his family.",
+    "director": [
+      "Denis Villeneuve"
+    ],
+    "cast": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson"
+    ],
+    "trailer": "Way9Dexny3w"
+  }
+]
