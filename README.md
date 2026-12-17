@@ -1,24 +1,14 @@
 # Row Seven
 
-[Open the live site](https://rowseven.vercel.app) · [Try Movie Night](https://rowseven.vercel.app/?night) · [Read the short handover](HANDOVER.md) · [One-page PDF](output/pdf/Row-Seven-Handover.pdf)
+[Open Row Seven](https://rowseven.vercel.app) · [Start a Movie Night](https://rowseven.vercel.app/?night) · [User guide](docs/GUIDE.md) · [Build status](https://github.com/Pankajkargeti/Minor--Project/actions/workflows/check.yml)
 
-Row Seven helps you find a film, remember what you watched and choose something with friends. Start as a guest, save a title to your watchlist, or mark it watched and give it a half-star rating. Create an account to sync your library across devices, publish reviews and join groups.
+Row Seven is a film journal and a way to choose a movie together. Keep a watchlist, rate films in half-star increments, and publish reviews when you want to join the conversation.
 
-## What to try
+**Movie Night** lets 2–8 people bring up to four favorites each. The server skips films anyone has watched or rated and suggests up to five titles. Players vote privately. One pass rules a film out, and the most “Love it” votes decide between the remaining films.
 
-| Goal | Where to go |
-| --- | --- |
-| Find a film that fits tonight | **Discover** filters by mood, language and runtime. Try **Surprise me** or a double feature. |
-| See why two films are related | Open [Dune: Part Two](https://rowseven.vercel.app/movie/tt15239678) and explore the genre mix, director timeline and related films. |
-| Keep a viewing history | **Library** groups Watchlist, Watched and Journal. The profile shows time watched and rating patterns. |
-| Discuss a film | **Community → Reviews** has public posts, spoiler controls, comments and follows. Groups have a shared watchlist and chat. |
-| Pick a movie together | **Community → Movie Night** lets 2–8 viewers bring favorites and vote privately. One pass removes a film from consideration. |
+## Quick start
 
-**Privacy tip** — Guest journal entries and standalone ratings stay private. New written reviews from signed-in accounts default to public. Clear the sharing checkbox to save a private note. There is no email or password recovery.
-
-## Run locally
-
-Use Node.js 22.14 or newer and npm. The version in [`.nvmrc`](.nvmrc) matches the Node CI job. Run these commands from the repository root.
+Use Node.js 22.14 or newer and npm. The first run downloads a MongoDB binary. No API keys or separate database installation are required.
 
 ```sh
 git clone https://github.com/Pankajkargeti/Minor--Project.git
@@ -27,36 +17,27 @@ npm ci
 npm run dev
 ```
 
-Open [127.0.0.1:3050](http://127.0.0.1:3050). The first run downloads MongoDB and requires internet access. Express starts a local database on loopback and keeps the files in `data/mongodb/`. No Atlas account, API key or Python installation is needed for the main app. [Environment settings](.env.example) are optional.
+Open [127.0.0.1:3050](http://127.0.0.1:3050). The server keeps local records in `data/mongodb/`. See [configuration](.env.example) for ports and external database settings.
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Run Node tests using isolated temporary databases and simulated external services |
-| `npm run build` then `npm start` | Build and serve the production client locally |
-| `npm run check` | Test, generate the deployment catalog, build React and load the serverless API |
-| `npm run smoke` | Check a running local app using a temporary guest entry, then delete the entry |
+| `npm test` | Run the Node test suite with isolated databases |
+| `npm run check` | Run tests, generate the catalog, build the client and load the Vercel entry point |
+| `npm run build` then `npm start` | Serve the production client locally |
+| `npm run smoke` | Check a running local server with a temporary guest entry and remove it |
 
-## How it fits together
+## Architecture
 
-The React client calls Express on the same host. Express serves a catalog of 4,803 movies and supplements it with live Cinemeta search and trends. MongoDB stores each viewer’s library, account data and group activity. Vercel serves the production client and API, with MongoDB Atlas for storage. The live recommendation features use JavaScript. A separate Django experiment reproduces the original text similarity approach.
+[React](frontend/src) calls the [Express API](Backend) on the same host. The [catalog](catalog) contains 4,803 films and their credits. Cinemeta adds live search and trending titles. MongoDB stores libraries, accounts, groups and voting rooms. Vercel serves the built client and the [API function](api/index.js).
 
-```mermaid
-flowchart LR
-  UI["React client"] -->|HTTP| API["Express API"]
-  API --> DB[("MongoDB")]
-  API --> Catalog["Bundled catalog and picks"]
-  API --> Live["Cinemeta"]
-  API -. Optional local route .-> Model["Django and scikit-learn model"]
-```
+The live site ranks [related films](Backend/similar.js) and [group suggestions](Backend/match.js) in JavaScript. The [optional Python experiment](experiments/recommender) compares film descriptions and credits using cosine similarity. It runs independently of the deployed site.
 
-## Project guide
+## Privacy
 
-| File | What it covers |
-| --- | --- |
-| [Handover](HANDOVER.md) | A plain-language project explanation and a two-minute demo |
-| [User guide](docs/GUIDE.md) | Discovery, sharing, profiles, groups and Movie Night rules |
-| [Backend reference](docs/API.md) | Routes, request examples, storage, data sources and artwork credits |
-| [Operations](docs/OPERATIONS.md) | Local setup, database checks, deployment, recovery and troubleshooting |
-| [Python experiment](ML_Model/Readme.md) | Build the optional model, run Django and test the integration |
+Guests need their original browser cookie to open their library. Creating an account transfers the guest library. Signing in to an existing account keeps it separate. New written reviews by signed-in users default to public. Uncheck sharing to keep a note private. Standalone star ratings stay private.
 
-The client lives in [frontend/src](frontend/src). [Backend](Backend) contains the shared routers, matching algorithms and local server. [api/index.js](api/index.js) is the Vercel entry point. [GitHub Actions](.github/workflows/check.yml) checks both the app and the optional model on pushes and pull requests. Production deployment is a separate step.
+## Documentation
+
+- [User guide](docs/GUIDE.md) covers discovery, journals, reviews, groups and voting.
+- [API reference](docs/API.md) describes requests, data sources and artwork credits.
+- [Operations](docs/OPERATIONS.md) covers configuration, deployment and recovery.

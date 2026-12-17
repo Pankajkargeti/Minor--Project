@@ -25,12 +25,6 @@ The shortlist compares genres, selected story themes, directors and cast with ea
 
 Rooms use the current guest or account identity. Stay signed in with the same identity during a game. The server checks watch history without sending a member’s library or individual ballot to other players. Room records include votes and expire after 24 hours via a MongoDB TTL index on `nights.expiresAt`. Treat invites as private. Anyone with a link or code can join an open lobby. In small groups, aggregate results can still let someone infer a vote.
 
-### Classroom demo
-
-Open [Movie Night](https://rowseven.vercel.app/?night) in a normal browser window. Select **Start a room**, choose *Interstellar*, create a room and open its invite in a private window on the same computer. Choose *La La Land* there and join. Start voting in the first window. Give one film a **Love it** and a **Pass** across the two windows, then give another two **I’d watch** votes. Pass on the remaining titles. The second film wins because both people accepted it. Show the connections to each favorite and try another round to demonstrate that suggestions change.
-
-For local testing, open both windows on the computer running the server. For separate phones, use the same deployed site on each device.
-
 ## Discover and track
 
 Discover films through a spotlight carousel, curated picks, a live trending feed and a catalog of 4,803 movies. Press `/` to search. Select a poster or **More Info** to open a full movie page. Each page has its own URL, such as [Dune: Part Two](https://rowseven.vercel.app/movie/tt15239678). See the audience rating, synopsis, credits and release information, open a trailer when available, or mark a film as watched. The bookmark on each card saves a film directly. Watchlist and Watched are mutually exclusive. Select an active status again to remove the film from your library.
