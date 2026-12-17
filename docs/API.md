@@ -58,7 +58,7 @@ curl -fL https://datasets.imdbws.com/title.ratings.tsv.gz -o Backend/title.ratin
 
 ### Catalog and artwork
 
-`ML_Model/credits.csv` supplies local director and cast information. The ID pairs in `Backend/imdb.csv` match 4,595 local entries against the [movies metadata dataset](https://huggingface.co/datasets/amnacodes/movies_metadata). The other 208 films retain their original local metadata. Spotlight and poster images come from MetaHub and the [Dune promotional still](https://kjproulx.medium.com/dune-part-two-review-one-of-the-best-films-i-have-seen-in-years-7cba6b6390ee). Artwork belongs to the respective rights holders. Check usage permissions before public distribution.
+[The catalog](../catalog) pairs film metadata in `movies.csv` with directors and cast from `credits.csv` by numeric movie ID. The ID pairs in `Backend/imdb.csv` match 4,595 local entries against the [movies metadata dataset](https://huggingface.co/datasets/amnacodes/movies_metadata). The other 208 films retain their original local metadata. Spotlight and poster images come from MetaHub and the [Dune promotional still](https://kjproulx.medium.com/dune-part-two-review-one-of-the-best-films-i-have-seen-in-years-7cba6b6390ee). Artwork belongs to the respective rights holders. Check usage permissions before public distribution.
 
 ## Accounts and community
 

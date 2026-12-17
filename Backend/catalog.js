@@ -3,7 +3,7 @@ import { parse } from 'csv-parse/sync'
 
 export function loadCatalog() {
   const credits = new Map()
-  const fileCredits = new URL('../ML_Model/credits.csv', import.meta.url)
+  const fileCredits = new URL('../catalog/credits.csv', import.meta.url)
   parse(readFileSync(fileCredits), {
     columns: true,
     on_record(row) {
@@ -17,7 +17,7 @@ export function loadCatalog() {
   })
   const links = new URL('./imdb.csv', import.meta.url)
   const ids = new Map(parse(readFileSync(links), { from_line: 2 }))
-  const file = new URL('../ML_Model/movies.csv', import.meta.url)
+  const file = new URL('../catalog/movies.csv', import.meta.url)
   const rows = parse(readFileSync(file), { columns: true, skip_empty_lines: true })
   return rows
     .sort((a, b) => b.vote_count - a.vote_count)

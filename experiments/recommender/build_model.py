@@ -8,8 +8,9 @@ from nltk.stem import PorterStemmer
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-DATA = Path(__file__).resolve().parent
-OUTPUT = DATA.parent / "Movie_Python"
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "catalog"
+OUTPUT = ROOT / "service"
 stemmer = PorterStemmer()
 
 

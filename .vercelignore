@@ -7,15 +7,10 @@ data/
 **/*.log
 **/.DS_Store
 test/
-Movie_Python/
-ML_Model/*.ipynb
-ML_Model/*.md
-ML_Model/*.pkl
+experiments/
 Backend/catalog.generated.json
 Backend/title.ratings.tsv.gz
 docs/
 scripts/
 *.md
-ML_Model/*.py
-ML_Model/*.txt
 output/

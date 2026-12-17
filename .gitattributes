@@ -1,0 +1,3 @@
+# Keep dataset diffs out of code review. Preserve the source bytes on checkout.
+/catalog/*.csv -text linguist-vendored
+/Backend/imdb.csv -text linguist-vendored
