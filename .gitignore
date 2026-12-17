@@ -31,3 +31,10 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Local IMDb ratings snapshot for personal use
+Backend/title.ratings.tsv.gz
+
+# Deployment artifacts
+.vercel/
+Backend/catalog.generated.json
