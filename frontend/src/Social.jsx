@@ -25,7 +25,7 @@ function AccountForm() {
       run(() => changeAccount(signup ? 'signup' : 'login', credentials))
     }}>
       <h2 className="pass-stub" id="dialog-title">
-        <Ticket size={22} />MovieTracker
+        <Ticket size={22} />Row Seven
       </h2>
       <div className="account-tabs">
         <button type="button" aria-pressed={signup} disabled={busy} onClick={() => switchMode(true)}>Create account</button>

@@ -26,7 +26,9 @@ async function freshGuest() {
 }
 
 for (const path of ['/', '/movie/tt15239678']) {
-  assert.match(await (await call(path)).text(), /id="root"/)
+  const html = await (await call(path)).text()
+  assert.match(html, /id="root"/)
+  assert.ok(html.includes('<title>Row Seven</title>'), 'Expected the Row Seven site at ' + path)
 }
 const catalog = await (await call('/api/movies')).json()
 assert.ok(catalog.length >= 4803 && catalog.some(movie => movie.id === 19995))

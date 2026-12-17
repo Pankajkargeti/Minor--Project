@@ -3,7 +3,9 @@ import { Check, Copy, Pencil, Plus, Search, UsersRound, X } from 'lucide-react'
 import { MovieLink, Poster, SaveButton } from './Movies'
 import { genreName } from './genres'
 
-export function CopyLink({ url, label }) {
+export function CopyLink({ url: source, label }) {
+  // Preserve existing guest sessions on the previous site, but share the new public address.
+  const url = source.replace('https://movie-tracker-demo.vercel.app/', 'https://rowseven.vercel.app/')
   const [status, setStatus] = useState('')
   async function copy() {
     try {

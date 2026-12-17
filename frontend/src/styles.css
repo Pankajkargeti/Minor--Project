@@ -35,7 +35,7 @@ button:focus-visible, select:focus-visible, a:focus-visible, .search:focus-withi
 svg { flex-shrink: 0 }
 .wrap { width: min(90%, 1520px); margin-inline: auto }
 header { height: 88px; gap: clamp(16px, 2vw, 36px) }
-.brand { font-weight: 760; font-size: 23px; letter-spacing: -1.2px; gap: 7px }
+.brand { white-space: nowrap; font-weight: 760; font-size: 23px; letter-spacing: -1.2px; gap: 7px }
 .brand img { width: 36px }
 nav { margin-inline: clamp(8px, 2.2vw, 45px) auto; gap: clamp(18px, 2.3vw, 44px) }
 nav button, .heading button, .back {
