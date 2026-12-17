@@ -1,10 +1,10 @@
-# Using Movie Tracker
+# Using Row Seven
 
-[Home](https://movie-tracker-demo.vercel.app) · [Project README](../README.md)
+[Home](https://rowseven.vercel.app) · [Project README](../README.md)
 
 ## Public reviews and profiles
 
-Open **Community** → [Reviews](https://movie-tracker-demo.vercel.app/?social=feed) for the latest reviews. Anyone can read public reviews and comments, search **People** by username and open profiles from names on reviews or comments. Select **Reviews** beside a movie’s rating to jump to its discussion.
+Open **Community** → [Reviews](https://rowseven.vercel.app/?social=feed) for the latest reviews. Anyone can read public reviews and comments, search **People** by username and open profiles from names on reviews or comments. Select **Reviews** beside a movie’s rating to jump to its discussion.
 
 - **Sign in** or **Create account** to post, like reviews and comments, or follow people. Usernames use 2–24 letters, numbers or underscores and ignore case. Passwords are 6–128 characters. There’s no email or password recovery, so save your password.
 - Creating an account moves this browser’s guest library into the new account. Signing in to an existing account keeps guest movies separate. Sign out to return to guest mode.
@@ -27,13 +27,13 @@ Rooms use the current guest or account identity. Stay signed in with the same id
 
 ### Classroom demo
 
-Open [Movie Night](https://movie-tracker-demo.vercel.app/?night) in a normal browser window. Select **Start a room**, choose *Interstellar*, create a room and open its invite in a private window on the same computer. Choose *La La Land* there and join. Start voting in the first window. Give one film a **Love it** and a **Pass** across the two windows, then give another two **I’d watch** votes. Pass on the remaining titles. The second film wins because both people accepted it. Show the connections to each favorite and try another round to demonstrate that suggestions change.
+Open [Movie Night](https://rowseven.vercel.app/?night) in a normal browser window. Select **Start a room**, choose *Interstellar*, create a room and open its invite in a private window on the same computer. Choose *La La Land* there and join. Start voting in the first window. Give one film a **Love it** and a **Pass** across the two windows, then give another two **I’d watch** votes. Pass on the remaining titles. The second film wins because both people accepted it. Show the connections to each favorite and try another round to demonstrate that suggestions change.
 
 For local testing, open both windows on the computer running the server. For separate phones, use the same deployed site on each device.
 
 ## Discover and track
 
-Discover films through a spotlight carousel, curated picks, a live trending feed and a catalog of 4,803 movies. Press `/` to search. Select a poster or **More Info** to open a full movie page. Each page has its own URL, such as [Dune: Part Two](https://movie-tracker-demo.vercel.app/movie/tt15239678). See the audience rating, synopsis, credits and release information, open a trailer when available, or mark a film as watched. The bookmark on each card saves a film directly. Watchlist and Watched are mutually exclusive. Select an active status again to remove the film from your library.
+Discover films through a spotlight carousel, curated picks, a live trending feed and a catalog of 4,803 movies. Press `/` to search. Select a poster or **More Info** to open a full movie page. Each page has its own URL, such as [Dune: Part Two](https://rowseven.vercel.app/movie/tt15239678). See the audience rating, synopsis, credits and release information, open a trailer when available, or mark a film as watched. The bookmark on each card saves a film directly. Watchlist and Watched are mutually exclusive. Select an active status again to remove the film from your library.
 
 In **Discover**, combine a mood, original language and maximum runtime to narrow the bundled catalog and curated picks. Mood matches use genres. **Surprise me** (shortcut **S**) spins through a strip of decorative posters and lands on a film that matches your filters. It skips watched and rated films and favors well-rated titles. Save the result to your watchlist or use **Roll again** for a different pick. Reduced motion skips the spin. **Double feature** pairs unseen, unrated films from the catalog and shows their combined runtime. **New pair** rotates genres and favors films from different decades or languages. It avoids the last 100 pairs in this tab while enough eligible movies remain.
 

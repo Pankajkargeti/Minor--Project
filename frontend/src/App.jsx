@@ -86,7 +86,7 @@ function Header({ view, go, query, search, profile, stats, help }) {
   return (
     <header className="wrap">
       <button className="brand" onClick={() => go('discover')}>
-        <img src="/mark.svg" alt="" />MovieTracker
+        <img src="/mark.svg" alt="" />Row Seven
       </button>
       <nav aria-label="Main">
         {Object.entries(navigation).map(([key, [label, Icon, sections]]) =>

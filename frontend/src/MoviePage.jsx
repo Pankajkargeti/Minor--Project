@@ -99,8 +99,8 @@ export default function MoviePage({ id, film, library, backLabel, back, open, ed
   const labels = entry?.genres ?? movie.genres ?? []
   const scene = backdrop(movie.imdbId)
   useEffect(() => {
-    document.title = movie.title ? movie.title + ' · Movie Tracker' : 'Movie Tracker'
-    return () => { document.title = 'Movie Tracker' }
+    document.title = movie.title ? movie.title + ' · Row Seven' : 'Row Seven'
+    return () => { document.title = 'Row Seven' }
   }, [movie.title])
 
   return (

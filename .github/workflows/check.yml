@@ -1,4 +1,4 @@
-name: Check tracker
+name: Check Row Seven
 
 on: [push, pull_request]
 
