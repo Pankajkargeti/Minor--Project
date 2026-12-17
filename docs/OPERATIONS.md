@@ -1,12 +1,12 @@
-# Running and maintaining Movie Tracker
+# Running and maintaining Row Seven
 
-[Project README](../README.md) · [Backend reference](API.md) · [Live site](https://movie-tracker-demo.vercel.app) · [CI history](https://github.com/Pankajkargeti/Minor--Project/actions)
+[Project README](../README.md) · [Backend reference](API.md) · [Live site](https://rowseven.vercel.app) · [CI history](https://github.com/Pankajkargeti/Minor--Project/actions)
 
 ## Environments
 
 | Setting | Local checkout | Production |
 | --- | --- | --- |
-| Web and API | Express on `127.0.0.1:3050` | Vercel project `movie-tracker-demo`, function region `bom1` |
+| Web and API | Express on `127.0.0.1:3050` | Vercel project `rowseven`, function region `bom1` |
 | Database | A local MongoDB process using `data/mongodb/` | Atlas database `movie_tracker` |
 | Catalog | [catalog.js](../Backend/catalog.js) parses the CSVs at startup | [build-catalog.js](../Backend/build-catalog.js) prepares JSON once during the build |
 | Entry point | [Server.js](../Backend/Server.js) | [api/index.js](../api/index.js) and [vercel.json](../vercel.json) |
@@ -16,6 +16,10 @@ Use `npm ci` and `npm run dev` at the root. For the built app, use `npm run buil
 Copy [the sample file](../.env.example) to `.env` only when changing settings. `PORT` changes the HTTP port. `MONGO_PORT` changes the managed database port, normally 57570. A local `MONGODB_URI` selects an existing database instead, so include the database name. `RECOMMENDER_URL` enables the [optional local experiment](../ML_Model/Readme.md).
 
 Keep the production `MONGODB_URI` in Vercel’s Production environment. The function selects `movie_tracker` explicitly and reuses a client with a pool of up to five connections per instance. Keep credentials, cookies, local database files, generated models and the optional personal IMDb snapshot out of Git and deployment uploads.
+
+## Changing addresses
+
+Share [rowseven.vercel.app](https://rowseven.vercel.app). The previous Vercel address remains available for existing bookmarks and guest libraries. Both addresses use the same Atlas database. Sign in again on the new address to see an existing account. A guest who wants to move a library can create an account on the original address, then sign in on the new one. Guest profile settings and preferences stay in the original browser storage.
 
 ## Database checks
 
@@ -51,7 +55,7 @@ npm run check
 npm audit
 npx vercel deploy --prod --dry
 npx vercel deploy --prod
-npm run smoke -- https://movie-tracker-demo.vercel.app
+npm run smoke -- https://rowseven.vercel.app
 ```
 
 The smoke check opens the home page and a film link, tests catalog data, writes a private entry under a fresh guest cookie, checks a second browser identity and deletes the test entry. It also checks the public feed, guest group restrictions and invalid room handling. It does not use your browser cookies. To check the local server, use `npm run smoke` in a second terminal.

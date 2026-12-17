@@ -1,15 +1,15 @@
-# Movie Tracker
+# Row Seven
 
-[Open the live site](https://movie-tracker-demo.vercel.app) · [Try Movie Night](https://movie-tracker-demo.vercel.app/?night) · [Read the short handover](HANDOVER.md) · [One-page PDF](output/pdf/Movie-Tracker-Handover.pdf)
+[Open the live site](https://rowseven.vercel.app) · [Try Movie Night](https://rowseven.vercel.app/?night) · [Read the short handover](HANDOVER.md) · [One-page PDF](output/pdf/Row-Seven-Handover.pdf)
 
-Movie Tracker helps you find a film, remember what you watched and choose something with friends. Start as a guest, save a title to your watchlist, or mark it watched and give it a half-star rating. Create an account to sync your library across devices, publish reviews and join groups.
+Row Seven helps you find a film, remember what you watched and choose something with friends. Start as a guest, save a title to your watchlist, or mark it watched and give it a half-star rating. Create an account to sync your library across devices, publish reviews and join groups.
 
 ## What to try
 
 | Goal | Where to go |
 | --- | --- |
 | Find a film that fits tonight | **Discover** filters by mood, language and runtime. Try **Surprise me** or a double feature. |
-| See why two films are related | Open [Dune: Part Two](https://movie-tracker-demo.vercel.app/movie/tt15239678) and explore the genre mix, director timeline and related films. |
+| See why two films are related | Open [Dune: Part Two](https://rowseven.vercel.app/movie/tt15239678) and explore the genre mix, director timeline and related films. |
 | Keep a viewing history | **Library** groups Watchlist, Watched and Journal. The profile shows time watched and rating patterns. |
 | Discuss a film | **Community → Reviews** has public posts, spoiler controls, comments and follows. Groups have a shared watchlist and chat. |
 | Pick a movie together | **Community → Movie Night** lets 2–8 viewers bring favorites and vote privately. One pass removes a film from consideration. |
