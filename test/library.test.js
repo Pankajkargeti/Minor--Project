@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { filterMovies, readLibrary, toggleMovie } from '../frontend/src/library.js'
+import { filterMovies, mergeMovies, readLibrary, toggleMovie } from '../frontend/src/library.js'
 
 test('marking a saved film watched moves it and pressing again clears it', () => {
   const saved = toggleMovie({}, 1, 'watchlist')
@@ -31,4 +31,15 @@ test('title search, genre and list filters compose, including films with the sam
   assert.deepEqual(ids({ genre: 'Drama' }), [2])
   assert.deepEqual(ids({ query: '', sort: 'title' }), [3, 1, 2])
   assert.deepEqual(ids({ query: '', sort: 'votes' }), [1, 2, 3])
+})
+
+test('new titles can be saved with IMDb IDs and duplicates keep the richest source first', () => {
+  const movie = { id: 'tt15239678', title: 'Dune: Part Two', rating: 8.4, genres: [] }
+  const saved = toggleMovie({}, movie.id, 'watchlist')
+  assert.deepEqual(readLibrary(JSON.stringify(saved)), saved)
+  const merged = mergeMovies([movie], [{ ...movie, rating: null }, { id: 1, title: 'Dune', rating: 7.8, genres: [] }])
+  assert.equal(merged.length, 2)
+  assert.equal(merged[0].rating, 8.4)
+  const rated = filterMovies(merged, {}, { view: 'discover', query: '', sort: 'rating' })
+  assert.equal(rated[0].title, 'Dune: Part Two')
 })

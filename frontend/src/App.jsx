@@ -1,238 +1,199 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ArrowUpDown,
-  Bookmark,
-  Check,
-  ChevronDown,
-  Clapperboard,
-  Eye,
-  Film,
-  Search,
-  SlidersHorizontal,
+  ArrowUpDown, Bookmark, ChevronDown, ChevronRight, CircleCheck, Compass,
+  Flame, Grid2X2, Search, SlidersHorizontal, Star, TrendingUp, X,
 } from 'lucide-react'
-import { filterMovies, readLibrary, storageKey, toggleMovie } from './library'
+import { filterMovies, mergeMovies } from './library'
+import { useApi, useLibrary } from './hooks'
+import { Details, duration, Grid, Modal, Spotlight } from './Movies'
 
-const views = { discover: 'Discover', watchlist: 'Watchlist', watched: 'Watched' }
-const headings = {
-  discover: 'Find your next film',
-  watchlist: 'Your watchlist',
-  watched: 'Films you’ve seen',
+const views = {
+  discover: ['Discover', Compass],
+  browse: ['Browse', Grid2X2],
+  watchlist: ['Watchlist', Bookmark],
+  watched: ['Watched', CircleCheck],
+}
+const collections = {
+  picks: ['Popular Picks', Flame],
+  trending: ['Trending Now', TrendingUp],
+  top: ['Top Rated', Star],
 }
 const defaults = { query: '', genre: '', sort: 'votes' }
-const pageSize = 24
+const empty = []
 
-function initialLibrary() {
-  try {
-    return { entries: readLibrary(localStorage.getItem(storageKey)), error: false }
-  } catch {
-    return { entries: {}, error: true }
-  }
+function Header({ view, go, query, search, stats }) {
+  const input = useRef(null)
+  useEffect(() => {
+    function shortcut(e) {
+      if (e.key !== '/' || document.querySelector('dialog[open]') || e.target === input.current) return
+      e.preventDefault()
+      input.current.focus()
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [])
+  return (
+    <header className="wrap">
+      <button className="brand" onClick={() => go('discover')}>
+        <img src="/mark.svg" alt="" />MovieTracker
+      </button>
+      <nav aria-label="Main">
+        {Object.entries(views).map(([key, [label, Icon]]) =>
+          <button key={key} aria-current={view === key ? 'page' : undefined} onClick={() => go(key)}>
+            <Icon size={18} />{label}
+          </button>
+        )}
+      </nav>
+      <label className="search">
+        <Search size={18} />
+        <input type="search" ref={input} aria-label="Search movies" placeholder="Search movies..."
+          value={query} maxLength={120} onChange={(event) => search(event.target.value)} />
+        {query ? <button aria-label="Clear search" onClick={() => search('')}><X size={16} /></button> : <kbd>/</kbd>}
+      </label>
+      <button className="profile" aria-label="My viewing stats" title="My viewing stats" onClick={stats}>
+        <img src="/avatar.svg" alt="" />
+      </button>
+    </header>
+  )
 }
 
-function MovieRow({ movie, status, onToggle }) {
-  const { title, year, runtime, genres } = movie
-  const duration =
-    runtime &&
-    [Math.floor(runtime / 60) + 'h', (runtime % 60) + 'm']
-      .filter((part) => !part.startsWith('0'))
-      .join(' ')
+function Tools({ filters, update, genres, count, view }) {
   return (
-    <li>
-      <div className="film">
-        <h2>{title}</h2>
-        <p>{[year, duration, genres.slice(0, 3).join(', ')].filter(Boolean).join('  ·  ')}</p>
-      </div>
-      <div className="actions">
-        {['watchlist', 'watched'].map((key) => {
-          const active = status === key
-          const Icon = key === 'watchlist' ? Bookmark : active ? Check : Eye
-          const action = active ? 'Remove from ' + views[key] : 'Add to ' + views[key]
-          return (
-            <button
-              key={key}
-              aria-pressed={active}
-              aria-label={action + ' — ' + title}
-              title={action}
-              onClick={() => onToggle(movie.id, key)}
-            >
-              <Icon size={17} fill={active && key === 'watchlist' ? 'currentColor' : 'none'} />
-              <span>{views[key]}</span>
-            </button>
-          )
-        })}
-      </div>
-    </li>
+    <div className="tools">
+      <strong aria-live="polite">{count.toLocaleString()} {count === 1 ? 'movie' : 'movies'}</strong>
+      <label>
+        <SlidersHorizontal size={16} />
+        <select aria-label="Genre" value={filters.genre} onChange={(e) => update({ genre: e.target.value })}>
+          <option value="">All genres</option>
+          {genres.map((genre) => <option key={genre}>{genre}</option>)}
+        </select>
+        <ChevronDown size={15} />
+      </label>
+      <label>
+        <ArrowUpDown size={16} />
+        <select aria-label="Sort movies" value={filters.sort} onChange={(e) => update({ sort: e.target.value })}>
+          <option value="votes">{view === 'browse' && !filters.query ? 'Most rated' : 'Default order'}</option>
+          <option value="rating">Highest rated</option>
+          <option value="year">Newest first</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <ChevronDown size={15} />
+      </label>
+    </div>
   )
 }
 
 export default function App() {
-  const [movies, setMovies] = useState(null)
-  const [failed, setFailed] = useState(false)
-  const [library, setLibrary] = useState(initialLibrary)
   const [view, setView] = useState('discover')
   const [filters, setFilters] = useState(defaults)
-  const [limit, setLimit] = useState(pageSize)
-
-  useEffect(() => {
-    fetch('/api/movies')
-      .then((response) => {
-        if (!response.ok) throw new Error('Catalog unavailable')
-        return response.json()
-      })
-      .then(setMovies)
-      .catch(() => setFailed(true))
-
-    function sync(event) {
-      if (event.key === storageKey || event.key === null) setLibrary(initialLibrary())
-    }
-    window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
-  }, [])
-
-  function toggle(id, status) {
-    const entries = toggleMovie(library.entries, id, status)
-    try {
-      if (!library.error) localStorage.setItem(storageKey, JSON.stringify(entries))
-      setLibrary({ ...library, entries })
-    } catch {
-      setLibrary({ entries, error: true })
-    }
-  }
+  const [limit, setLimit] = useState(24)
+  const [film, setFilm] = useState(null)
+  const [stats, setStats] = useState(false)
+  const library = useLibrary()
+  const catalog = useApi('movies')
+  const picks = useApi('picks')
+  const trending = useApi('trending')
+  const search = filters.query.trim()
+  const inLibrary = ['watchlist', 'watched'].includes(view)
+  const live = useApi(search.length >= 2 && !inLibrary ? 'search?q=' + encodeURIComponent(search) : null, 320)
+  const home = view === 'discover' && !search
+  const posters = { library, open: setFilm }
 
   function update(next) {
-    setFilters({ ...filters, ...next })
-    setLimit(pageSize)
+    setFilters((prev) => ({ ...prev, ...next }))
+    setLimit(24)
   }
 
-  function navigate(key) {
-    setView(key)
+  function go(page) {
+    setView(page)
     update(defaults)
     window.scrollTo(0, 0)
   }
 
-  const genres = useMemo(
-    () => [...new Set((movies ?? []).flatMap((movie) => movie.genres))].sort(),
-    [movies],
-  )
-  const results = useMemo(
-    () => filterMovies(movies ?? [], library.entries, { view, ...filters }),
-    [movies, library.entries, view, filters],
-  )
-  const statuses = Object.values(library.entries)
-  const filtering = filters.query || filters.genre
+  const movies = catalog.data ?? empty
+  const sections = useMemo(() => ({
+    picks: picks.data ?? empty,
+    trending: trending.data ?? empty,
+    top: movies.filter((m) => m.votes >= 500).sort((a, b) => b.rating - a.rating),
+  }), [picks.data, trending.data, movies])
+  const all = useMemo(() => mergeMovies(
+    sections.picks, Object.values(library.details), sections.trending, movies,
+  ), [sections, library.details, movies])
+  const genres = useMemo(() => [...new Set(all.flatMap((movie) => movie.genres))].sort(), [all])
+  const results = useMemo(() => {
+    if (home) return empty
+    let list = sections[view] ?? all
+    if (search && !inLibrary) {
+      const matches = live.data ?? empty
+      // Online search includes alternate titles. Prefer complete metadata for known films.
+      const known = new Map(all.map((movie) => [movie.id, movie]))
+      list = mergeMovies(matches.map((m) => known.get(m.id) ?? m),
+        all.filter((m) => m.title.toLowerCase().includes(search.toLowerCase())))
+    } else if (view === 'browse') {
+      list = mergeMovies(movies, all)
+    }
+    return filterMovies(list, library.entries, {
+      ...filters, view: inLibrary ? view : 'discover', query: inLibrary ? search : '',
+    })
+  }, [view, home, all, sections, search, inLibrary, movies, live.data, filters, library.entries])
+  const watched = all.filter((m) => library.entries[m.id] === 'watched')
+  const loading = catalog.loading || picks.loading || live.loading || (view === 'trending' && trending.loading)
+  const title = search && !inLibrary ? 'Search results' : (views[view] ?? collections[view])[0]
 
   return (
     <>
-      <header>
-        <div className="wrap">
-          <div className="top">
-            <div className="brand">
-              <Clapperboard size={26} /> Movie Tracker
-            </div>
-            <nav aria-label="Library">
-              {Object.entries(views).map(([key, label]) => (
-                <button
-                  key={key}
-                  aria-current={view === key ? 'page' : undefined}
-                  onClick={() => navigate(key)}
-                >
-                  {label}
-                  {key !== 'discover' && <span>{statuses.filter((s) => s === key).length}</span>}
-                </button>
-              ))}
-            </nav>
-          </div>
-          <div className="hero">
-            <h1>
-              {headings[view]}
-              <em>.</em>
-            </h1>
-            <label className="search">
-              <Search size={21} />
-              <input
-                type="search"
-                aria-label="Search by movie title"
-                placeholder="Search by movie title"
-                value={filters.query}
-                onChange={(event) => update({ query: event.target.value })}
-              />
-            </label>
-            <div className="reel" aria-hidden="true">
-              <Film />
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header view={view} go={go} query={filters.query} stats={() => setStats(true)}
+        search={(query) => {
+          update({ query, genre: '', sort: 'votes' })
+          window.scrollTo(0, 0)
+        }} />
       <main className="wrap">
-        {library.error && (
-          <p role="alert">Browser storage unavailable. Changes will last until you reload.</p>
-        )}
-        <div className="tools">
-          <strong aria-live="polite">
-            {movies &&
-              results.length.toLocaleString('en-US') + (results.length === 1 ? ' film' : ' films')}
-          </strong>
-          <label>
-            <SlidersHorizontal size={16} />
-            <select
-              aria-label="Genre"
-              value={filters.genre}
-              onChange={(e) => update({ genre: e.target.value })}
-            >
-              <option value="">All genres</option>
-              {genres.map((genre) => (
-                <option key={genre}>{genre}</option>
-              ))}
-            </select>
-            <ChevronDown size={15} />
-          </label>
-          <label>
-            <ArrowUpDown size={16} />
-            <select
-              aria-label="Sort films"
-              value={filters.sort}
-              onChange={(e) => update({ sort: e.target.value })}
-            >
-              <option value="votes">Most rated</option>
-              <option value="year">Newest first</option>
-              <option value="title">Title A–Z</option>
-            </select>
-            <ChevronDown size={15} />
-          </label>
-        </div>
-        {failed ? (
-          <div className="empty" role="alert">
-            Couldn’t load the catalog.
-            <button onClick={() => window.location.reload()}>Try again</button>
-          </div>
-        ) : !movies ? (
-          <p role="status">Loading films…</p>
-        ) : !results.length ? (
-          <div className="empty">
-            {filtering ? 'No films match your search.' : 'No films here yet.'}
-            <button onClick={() => (filtering ? update(defaults) : navigate('discover'))}>
-              {filtering ? 'Clear filters' : 'Browse films'}
-            </button>
-          </div>
-        ) : (
-          <ul>
-            {results.slice(0, limit).map((movie) => (
-              <MovieRow
-                key={movie.id}
-                movie={movie}
-                status={library.entries[movie.id]}
-                onToggle={toggle}
-              />
+        {library.error && <p role="alert">Browser storage unavailable. Changes will last until you reload.</p>}
+        {(catalog.error || picks.error) && <p role="alert">Part of the catalog couldn’t load. <button onClick={() => window.location.reload()}>Retry</button></p>}
+        {home ? (
+          <>
+            {picks.loading ? <div className="hero loading" /> :
+              <Spotlight picks={sections.picks} {...posters} />}
+            {Object.entries(collections).map(([key, [name, Icon]]) => sections[key].length > 0 && (
+              <section className="collection" key={key}>
+                <div className="heading">
+                  <h2><Icon size={25} />{name}</h2>
+                  <button aria-label={'View all ' + name} onClick={() => go(key)}>View all <ChevronRight size={17} /></button>
+                </div>
+                <Grid movies={sections[key].slice(0, 6)} shelf {...posters} />
+              </section>
             ))}
-          </ul>
+            {trending.error && <p role="status">Live trends are unavailable. You can still browse the local catalog.</p>}
+          </>
+        ) : (
+          <section className="listing">
+            {collections[view] && !search && <button className="back" onClick={() => go('discover')}>← Discover</button>}
+            <h1>{title}</h1>
+            <Tools filters={filters} update={update} genres={genres} count={results.length} view={view} />
+            {live.error && <p role="status">Live search is unavailable. Showing local matches.</p>}
+            {live.loading && <p role="status">Searching online…</p>}
+            {results.length > 0 ? <Grid movies={results.slice(0, limit)} {...posters} /> :
+              !loading && <div className="empty">
+                {search || filters.genre ? 'No movies match your filters.' : 'No movies here yet.'}
+                <button className="action primary" onClick={() => search || filters.genre ? update(defaults) : go('discover')}>
+                  {search || filters.genre ? 'Clear filters' : 'Discover movies'}
+                </button>
+              </div>}
+            {results.length > limit && <button className="action glass more" onClick={() => setLimit(limit + 24)}>Show more movies</button>}
+          </section>
         )}
-        {results.length > limit && (
-          <button className="more" onClick={() => setLimit(limit + pageSize)}>
-            Show more films
-          </button>
-        )}
-        <footer>Watchlist and watched films are saved in this browser.</footer>
+        <footer>Movie Tracker · Your library is saved in this browser</footer>
       </main>
+      {film && <Details film={film} close={() => setFilm(null)} library={library} />}
+      {stats && <Modal close={() => setStats(false)}>
+        <h2 id="dialog-title">My viewing stats</h2>
+        <div className="stats">
+          <p><b>{Object.values(library.entries).filter((s) => s === 'watchlist').length}</b>Watchlist</p>
+          <p><b>{watched.length}</b>Watched</p>
+          <p><b>{duration(watched.reduce((sum, m) => sum + (m.runtime ?? 0), 0)) || '0h'}</b>Time watched</p>
+        </div>
+        <p>Based on movies saved in this browser and their known runtimes.</p>
+      </Modal>}
     </>
   )
 }

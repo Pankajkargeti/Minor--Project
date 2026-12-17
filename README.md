@@ -1,6 +1,8 @@
 # Movie Tracker
 
-Search 4,803 films, filter by genre, and keep a watchlist and a watched list. Selecting one status replaces the other. Select the active status again to remove the film from your library.
+Discover films through a spotlight carousel, curated picks, a live trending feed and a catalog of 4,803 movies. Press `/` to search. Select a poster to see details, open a trailer when available, or mark a film as watched. The bookmark on each card saves a film directly. Watchlist and Watched are mutually exclusive. Select an active status again to remove the film from your library.
+
+Browse supports genre, year, title and rating controls. Discover’s Top Rated collection includes local titles with at least 500 votes. Select the landscape avatar for viewing stats. Total time counts known runtimes once per watched title.
 
 ## Run locally
 
@@ -13,7 +15,7 @@ npm run dev
 
 Open [Movie Tracker](http://127.0.0.1:3050). The Express server and Vite share one port. Set `PORT` to override 3050.
 
-Lists live in browser local storage, keyed by film ID. Use the same browser, hostname and port to return to your lists. Clearing site data removes them. There is no account sync.
+Lists and snapshots of saved films live in browser local storage. Existing numeric IDs are preserved. Live-only titles use IMDb IDs. Use the same browser, hostname and port to return to your lists. Clearing site data removes them. There is no account sync.
 
 | Command | Purpose |
 | --- | --- |
@@ -26,8 +28,22 @@ Lists live in browser local storage, keyed by film ID. Use the same browser, hos
 
 - `frontend/` contains the React interface and library state.
 - `Backend/` serves the app and the movie API. `GET /api/movies` returns the bundled catalog in descending vote-count order.
-- `ML_Model/movies.csv` is the original project’s static movie snapshot. New releases require a catalog update. Keep IDs stable when refreshing it.
+- `ML_Model/movies.csv` is the original project’s static movie snapshot. Live search and trends supplement the snapshot. Keep IDs stable when refreshing it.
 - `Movie_Python/` and the notebooks in `ML_Model/` support the original recommendation experiment. The tracker runs independently of Python, MongoDB and external API keys.
+
+## Movie data and artwork
+
+The Express API works without credentials. It caches successful live requests in memory for 15 minutes. Search terms of two or more characters outside Watchlist and Watched go to [Cinemeta](https://v3-cinemeta.strem.io/manifest.json) through Express. If the service is offline, the local catalog, curated picks and saved snapshots remain available. Posters outside the bundled collection require a connection to [MetaHub](https://images.metahub.space/). Films without artwork display a title card.
+
+| Endpoint | Data |
+| --- | --- |
+| `GET /api/movies` | Local catalog with snapshot ratings and vote counts |
+| `GET /api/picks` | Curated films from the Cinemeta snapshot in `Backend/picks.json` |
+| `GET /api/trending` | Current Cinemeta top movies |
+| `GET /api/search?q=Anora` | Title matches, often limited to a title, ID and year |
+| `GET /api/films/:id` | Details for a numeric catalog ID or IMDb ID, with local fallback |
+
+Live ratings come from Cinemeta’s IMDb field and may differ from the original TMDB snapshot. The ID pairs in `Backend/imdb.csv` match 4,595 local entries against the [movies metadata dataset](https://huggingface.co/datasets/amnacodes/movies_metadata). The other 208 films retain their original local metadata. Spotlight and poster images come from MetaHub and the [Dune promotional still](https://kjproulx.medium.com/dune-part-two-review-one-of-the-best-films-i-have-seen-in-years-7cba6b6390ee). Artwork belongs to the respective rights holders. Check usage permissions before public distribution.
 
 ## Optional recommendations
 

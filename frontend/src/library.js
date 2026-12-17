@@ -1,11 +1,12 @@
 export const storageKey = 'movie-tracker.library.v1'
+export const detailsKey = 'movie-tracker.saved-films.v1'
 
 export function readLibrary(raw) {
   const data = JSON.parse(raw ?? '{}')
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid library')
   return Object.fromEntries(
     Object.entries(data).filter(
-      ([id, status]) => /^\d+$/.test(id) && ['watchlist', 'watched'].includes(status),
+      ([id, status]) => /^(?:\d+|tt\d{7,10})$/.test(id) && ['watchlist', 'watched'].includes(status),
     ),
   )
 }
@@ -15,6 +16,16 @@ export function toggleMovie(library, id, status) {
   if (next[id] === status) delete next[id]
   else next[id] = status
   return next
+}
+
+export function mergeMovies(...lists) {
+  const movies = new Map()
+  for (const list of lists) {
+    for (const movie of list) {
+      if (!movies.has(movie.id)) movies.set(movie.id, movie)
+    }
+  }
+  return Array.from(movies.values())
 }
 
 export function filterMovies(movies, library, { view, query, genre, sort }) {
@@ -27,5 +38,9 @@ export function filterMovies(movies, library, { view, query, genre, sort }) {
   )
   if (sort === 'title') results.sort((a, b) => a.title.localeCompare(b.title))
   if (sort === 'year') results.sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
+  if (sort === 'rating') results.sort((a, b) => b.rating - a.rating)
+  if (sort === 'votes' && search) {
+    results.sort((a, b) => Number(b.title.toLowerCase() === search) - Number(a.title.toLowerCase() === search))
+  }
   return results
 }
