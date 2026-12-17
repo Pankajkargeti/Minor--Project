@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import { detailsKey, readLibrary, storageKey, toggleMovie } from './library'
+import { useEffect, useRef, useState } from 'react'
+import { toggleMovie, updateJournal } from './library'
+import { applyMovie, loadLibrary, saveMovie, social } from './libraryApi'
 
 export function useApi(path, delay = 0) {
   const [result, setResult] = useState({})
@@ -24,51 +25,96 @@ export function useApi(path, delay = 0) {
   return path && result.path === path ? result : { loading: Boolean(path) }
 }
 
-function initialLibrary() {
-  try {
-    const entries = readLibrary(localStorage.getItem(storageKey))
-    let details = {}
-    try {
-      const cached = JSON.parse(localStorage.getItem(detailsKey) ?? '{}')
-      details = Object.fromEntries(Object.entries(cached).filter(([id, film]) =>
-        entries[id] && String(film?.id) === id && typeof film.title === 'string' &&
-        Array.isArray(film.genres) && (!film.rating || Number.isFinite(film.rating)),
-      ))
-    } catch {
-      // A damaged metadata cache must not discard the original library.
-    }
-    return { entries, details }
-  } catch {
-    return { entries: {}, details: {}, error: true }
-  }
-}
-
 export function useLibrary() {
-  const [library, setLibrary] = useState(initialLibrary)
+  const [library, setLibrary] = useState({ entries: {}, journal: {}, details: {}, loading: true })
+  const [pending, setPending] = useState(false)
+  const channel = useRef(null)
+
   useEffect(() => {
-    function sync(event) {
-      if ([storageKey, detailsKey, null].includes(event.key)) setLibrary(initialLibrary())
+    let active = true
+    const tabs = new BroadcastChannel('movie-tracker.library')
+    channel.current = tabs
+    tabs.onmessage = ({ data }) => {
+      if (data.accountChanged) return location.reload()
+      setLibrary(current => {
+        if (current.account?.username !== data.user) return current
+        if (data.profile) return { ...current, account: { ...current.account, profile: data.profile } }
+        return applyMovie(current, data.id, data.item)
+      })
     }
-    window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
+    loadLibrary().then(data => {
+      if (active) setLibrary(data)
+    }).catch(() => {
+      if (active) setLibrary(current => ({ ...current, loading: false, unavailable: true }))
+    })
+    return () => {
+      active = false
+      tabs.close()
+    }
   }, [])
 
-  function toggle(movie, status) {
-    const entries = toggleMovie(library.entries, movie.id, status)
-    const details = { ...library.details }
-    // A live-only title may have left the trending feed by the next visit.
-    if (entries[movie.id]) details[movie.id] = movie
-    else delete details[movie.id]
+  async function save(movie, changes) {
+    setPending(true)
     try {
-      if (!library.error) {
-        localStorage.setItem(detailsKey, JSON.stringify(details))
-        localStorage.setItem(storageKey, JSON.stringify(entries))
-      }
-      setLibrary({ ...library, entries, details })
-    } catch {
-      setLibrary({ entries, details, error: true })
+      const item = await saveMovie(movie, changes)
+      setLibrary(current => applyMovie(current, movie.id, item))
+      channel.current.postMessage({ id: movie.id, item, user: library.account?.username })
+      return true
+    } catch (error) {
+      setLibrary(current => ({ ...current, error: 'Couldn’t save changes. ' + error.message }))
+      return false
+    } finally {
+      setPending(false)
     }
   }
 
-  return { ...library, toggle }
+  function toggle(movie, status) {
+    const next = toggleMovie(library.entries, movie.id, status)
+    return save(movie, { status: next[movie.id] ?? null })
+  }
+
+  function write(movie, draft) {
+    const entry = updateJournal(library.journal, movie.id, draft)[movie.id]
+    const journal = entry ? {
+      rating: entry.rating, review: entry.review, genres: entry.genres, public: Boolean(draft.public && entry.review),
+      spoiler: Boolean(entry.review && draft.spoiler),
+    } : null
+    return save(movie, { journal })
+  }
+
+  async function saveProfile(profile) {
+    await social('profile', profile, 'PUT')
+    setLibrary(current => ({ ...current, account: { ...current.account, profile } }))
+    channel.current.postMessage({ user: library.account.username, profile })
+  }
+
+  const busy = library.loading || library.unavailable || pending
+  return { ...library, busy, toggle, write, saveProfile }
+}
+
+export function useShelf(movies) {
+  const row = useRef(null)
+  const [edges, setEdges] = useState({ start: true, end: false })
+  useEffect(() => {
+    const el = row.current
+    if (!el) return
+    function sync() {
+      const start = el.scrollLeft < 2
+      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
+      setEdges(prev => prev.start === start && prev.end === end ? prev : { start, end })
+    }
+    const observer = new ResizeObserver(sync)
+    observer.observe(el)
+    el.addEventListener('scroll', sync)
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', sync)
+    }
+  }, [movies])
+  function move(direction, page = false) {
+    const el = row.current
+    const stride = el.children[1].offsetLeft - el.children[0].offsetLeft
+    el.scrollBy({ left: direction * stride * (page ? Math.max(1, Math.round(el.clientWidth / stride)) : 1) })
+  }
+  return { row, edges, move }
 }
