@@ -15,6 +15,10 @@ export function normalize(meta) {
     overview: meta.description || '',
     director: meta.director || [],
     cast: meta.cast || [],
+    writer: meta.writer || [],
+    country: meta.country,
+    awards: meta.awards,
+    release_date: meta.released?.slice(0, 10),
     trailer: trailer?.ytId,
   }
 }

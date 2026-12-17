@@ -23,6 +23,7 @@ test('the bundled catalog is usable without a database or model', async (t) => {
   assert.equal(new Set(catalog.map((m) => m.id)).size, catalog.length)
   assert.ok(catalog.every((m) => Number.isInteger(m.id) && m.title && Array.isArray(m.genres)))
   assert.equal(catalog.find((m) => m.id === 19995).year, '2009')
+  assert.equal(catalog.find((m) => m.id === 19995).language, 'en')
   assert.equal((await fetch(url + '/api/movies/Avatar')).status, 503)
   assert.equal((await fetch(url + '/api/movies/unknown-title-1234')).status, 404)
 })
@@ -74,4 +75,35 @@ test('the catalog and spotlight still have details if the live service fails', a
   }
   assert.equal((await fetch(url + '/api/trending')).status, 502)
   assert.equal((await fetch(url + '/api/films/tt99999999')).status, 502)
+})
+
+test('movie pages link to six related films and keep their library IDs without a live service', async (t) => {
+  let calls = 0
+  const api = createApi(movies, null, { details: async () => { calls++ } })
+  const url = await listen(t, express().use('/api', api))
+  const details = async id => (await fetch(url + '/api/films/' + id + '?local=1')).json()
+  const dune = await details('tt15239678')
+  assert.equal(dune.language, 'en')
+  assert.equal(dune.similar.length, 6)
+  assert.equal(new Set(dune.similar.map(m => m.id)).size, 6)
+  assert.ok(dune.similar.every(m => m.id !== dune.id && !m.keywords && !m.similar))
+  assert.ok(dune.similar.some(m => m.imdbId === 'tt1160419'))
+  const interstellar = await details('tt0816692')
+  assert.equal(interstellar.id, 157336)
+  assert.ok(interstellar.similar.every(m => m.id !== 157336))
+  const martian = await details('286217')
+  assert.equal(martian.director[0], 'Ridley Scott')
+  assert.ok(martian.cast.includes('Matt Damon'))
+  assert.equal(martian.release_date, '2015-09-30')
+  assert.equal(calls, 0)
+})
+
+test('a live score never inherits a different audience’s vote count', async (t) => {
+  const film = { id: 1, title: 'Test', imdbId: 'tt9999999999', genres: ['Drama'], votes: 37, rating: 6.7 }
+  const live = { details: async imdbId => ({ imdbId, title: 'Test', genres: ['Drama'], rating: 8 }) }
+  const url = await listen(t, express().use('/api', createApi([film], null, live)))
+  const local = await (await fetch(url + '/api/films/1')).json()
+  assert.deepEqual([local.ratingSource, local.rating, local.votes], ['TMDB', 6.7, 37])
+  const remote = await (await fetch(url + '/api/films/tt9999999998')).json()
+  assert.deepEqual([remote.ratingSource, remote.rating, remote.votes], ['IMDb', 8, null])
 })
