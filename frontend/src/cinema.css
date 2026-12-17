@@ -30,9 +30,11 @@ nav button[aria-current]::after { opacity: 1; transform: scaleX(1); box-shadow: 
   nav button svg { display: none }
   nav { gap: clamp(22px, 2.8vw, 52px) }
 }
+/* Measure the page inside the scrollbar so full-width artwork never causes sideways scrolling. */
+#root { container-type: inline-size }
 .hero, .feature {
   position: relative; isolation: isolate; overflow: hidden;
-  width: 100vw; margin-inline: calc(50% - 50vw); padding-inline: var(--edge);
+  width: 100cqw; margin-inline: calc(50% - 50cqw); padding-inline: var(--edge);
 }
 .hero {
   display: flex; align-items: center;

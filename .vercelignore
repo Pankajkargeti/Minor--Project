@@ -16,3 +16,6 @@ Backend/title.ratings.tsv.gz
 docs/
 scripts/
 *.md
+ML_Model/*.py
+ML_Model/*.txt
+output/

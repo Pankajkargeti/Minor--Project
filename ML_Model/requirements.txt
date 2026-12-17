@@ -1,0 +1,3 @@
+-r ../Movie_Python/requirements.txt
+nltk>=3.9,<4
+scikit-learn>=1.5,<2
